@@ -1,0 +1,17 @@
+{% extends 'lotto_app/base.html' %}
+
+{% block content %}
+<h2>🎟️ 6/45 로또 구매하기</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <div style="background-color: #f9f9f9; padding: 10px; border-left: 4px solid #0066cc; margin-bottom: 20px;">
+        <strong>💡 수동 구매 안내:</strong><br>
+        '자동 여부' 체크를 해제하시고, 1부터 45 사이의 숫자 6개를 쉼표(,)로 구분해서 입력해 주세요.<br>
+        (입력 예시: 3,15,22,31,39,42)
+    </div>
+    
+    <button type="submit" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">구매 완료</button>
+</form>
+{% endblock %}

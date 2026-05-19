@@ -1,0 +1,20 @@
+{% extends 'lotto_app/base.html' %}
+
+{% block content %}
+<h2>🏆 역대 추첨 결과 (최근 5회차)</h2>
+
+{% if latest_draw_list %}
+    <ul>
+    {% for draw in latest_draw_list %}
+        <li>
+            <strong>{{ draw.round_number }}회차</strong> ({{ draw.draw_date|date:"Y-m-d" }}) <br>
+            당첨번호: <span style="color: blue; font-weight: bold;">[ {{ draw.winning_numbers }} ]</span> 
+            + 보너스 번호: <span style="color: red; font-weight: bold;">{{ draw.bonus_number }}</span>
+        </li>
+        <hr>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>아직 추첨된 회차가 없거나 당첨 번호가 발표되지 않았습니다.</p>
+{% endif %}
+{% endblock %}

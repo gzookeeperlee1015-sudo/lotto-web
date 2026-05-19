@@ -1,0 +1,38 @@
+{% extends 'lotto_app/base.html' %}
+
+{% block content %}
+<h2>📊 내 복권 및 당첨 내역</h2>
+
+{% if my_tickets %}
+    <table>
+        <tr>
+            <th>참여 회차</th>
+            <th>구매 일시</th>
+            <th>방식</th>
+            <th>내 선택 번호</th>
+            <th>결과 (등수)</th>
+        </tr>
+        {% for ticket in my_tickets %}
+        <tr>
+            <td>{{ ticket.draw.round_number }}회차</td>
+            <td>{{ ticket.created_at|date:"Y-m-d H:i" }}</td>
+            <td>{% if ticket.is_auto %}자동{% else %}수동{% endif %}</td>
+            <td style="font-weight: bold; letter-spacing: 1px;">{{ ticket.numbers }}</td>
+            <td>
+                {% if ticket.prize_rank %}
+                    <strong style="color: red;">{{ ticket.prize_rank }}등 당첨!</strong>
+                {% else %}
+                    {% if ticket.draw.winning_numbers %}
+                        낙첨
+                    {% else %}
+                        <span style="color: gray;">추첨 대기중</span>
+                    {% endif %}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>아직 구매한 복권이 없습니다.</p>
+{% endif %}
+{% endblock %}
